@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Search — find any company by name, old name, or number</title>
+  <meta name="description" content="Search Indian companies by name, old name, or company number. Works even with spelling mistakes. Filter by state and status.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="brand">FileSure <span>Company Search</span></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Find a company</h1>
+      <p class="subtitle">
+        Search by company name, old name, or company number.
+        Spelling mistakes are okay — we will still try to find it.
+      </p>
+
+      <div class="search-box">
+        <label for="search-input">Company name, old name, or company number</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="e.g. Chandika Textiles"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          maxlength="200"
+          disabled>
+      </div>
+
+      <div class="filters">
+        <div class="filter">
+          <label for="state-filter">State</label>
+          <select id="state-filter">
+            <option value="">All states</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="status-filter">Status</label>
+          <select id="status-filter">
+            <option value="">All statuses</option>
+          </select>
+        </div>
+        <button id="clear-button" type="button" hidden>Clear search &amp; filters</button>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite">Loading companies…</p>
+    </section>
+
+    <section id="empty-state" class="empty-state">
+      <h2>Try one of these</h2>
+      <div class="chips">
+        <button type="button" class="chip" data-query="Chandika Textiles">
+          Chandika Textiles
+          <span>same name, three companies</span>
+        </button>
+        <button type="button" class="chip" data-query="Everline Foods">
+          Everline Foods
+          <span>an old name</span>
+        </button>
+        <button type="button" class="chip" data-query="Kaveriya Tradng">
+          Kaveriya Tradng
+          <span>spelling mistake included</span>
+        </button>
+        <button type="button" class="chip" data-query="U91543WB1991PTC100411">
+          U91543WB1991PTC100411
+          <span>a company number</span>
+        </button>
+      </div>
+      <p class="hint">
+        Tip: you do not need the full registered name. A few words are
+        enough, and “Pvt Ltd” and “Private Limited” both work.
+      </p>
+    </section>
+
+    <section id="no-results" class="no-results" hidden>
+      <h2>No company found</h2>
+      <p id="no-results-text"></p>
+    </section>
+
+    <section id="results" class="results" aria-label="Search results"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Company details shown for identification. Always verify against official records before filing.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

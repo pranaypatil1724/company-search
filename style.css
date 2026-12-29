@@ -1,0 +1,334 @@
+/* Company Search — clean, trustworthy, works on phone and laptop.
+   No web fonts or images: the page stays light on slow connections. */
+
+:root {
+  --blue: #1757c2;
+  --blue-dark: #0f3f8f;
+  --ink: #17233b;
+  --muted: #5a6a85;
+  --line: #d8e0ee;
+  --bg: #f4f7fc;
+  --card: #ffffff;
+  --green-bg: #e3f4e5;
+  --green-ink: #14662a;
+  --red-bg: #fde7e7;
+  --red-ink: #9c1c1c;
+  --amber-bg: #fdf0d8;
+  --amber-ink: #8a5a00;
+  --grey-bg: #e8ecf3;
+  --grey-ink: #44536e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.site-header {
+  background: var(--blue-dark);
+  color: #fff;
+  padding: 14px 0;
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brand span {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* Search area */
+.hero {
+  padding: 36px 0 8px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 34rem;
+}
+
+.search-box label,
+.filter label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+#search-input {
+  width: 100%;
+  font-size: 1.15rem;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+#search-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(23, 87, 194, 0.2);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: end;
+  margin-top: 16px;
+}
+
+.filter select {
+  font-size: 1rem;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 170px;
+}
+
+.filter select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(23, 87, 194, 0.2);
+}
+
+#clear-button {
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--blue-dark);
+  cursor: pointer;
+}
+
+#clear-button:hover {
+  border-color: var(--blue);
+}
+
+.result-count {
+  color: var(--muted);
+  margin: 18px 0 4px;
+  min-height: 1.5em;
+}
+
+/* Starting screen */
+.empty-state {
+  padding: 12px 0 40px;
+}
+
+.empty-state h2,
+.no-results h2 {
+  font-size: 1.1rem;
+  margin: 8px 0 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.chip span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  border-color: var(--blue);
+  outline: none;
+}
+
+.hint {
+  color: var(--muted);
+  margin-top: 18px;
+  max-width: 34rem;
+}
+
+/* No results */
+.no-results {
+  background: #fff;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 12px 0 40px;
+}
+
+.no-results p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Result cards */
+.results {
+  display: grid;
+  gap: 14px;
+  padding: 8px 0 48px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.card mark {
+  background: #fff3b0;
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+
+.formerly {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.badge {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-active {
+  background: var(--green-bg);
+  color: var(--green-ink);
+}
+
+.badge-strike-off {
+  background: var(--red-bg);
+  color: var(--red-ink);
+}
+
+.badge-under-liquidation {
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+}
+
+.badge-amalgamated {
+  background: var(--grey-bg);
+  color: var(--grey-ink);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 20px;
+  margin: 14px 0 0;
+}
+
+.facts dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-weight: 550;
+  word-break: break-all;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 28px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Phone */
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 24px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .filter {
+    flex: 1 1 140px;
+  }
+
+  .filter select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .card-top {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
