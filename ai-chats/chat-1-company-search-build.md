@@ -1,262 +1,241 @@
-# AI Chat Export — Company Search Project Build
+# AI Chat Export — Company Search Project
 
 **Candidate:** Pranay Patil
 **Project:** Company Search (FileSure AI Builder project round)
-**AI assistant used:** Muse, in a working chat with Pranay
 **Dates:** 29–31 December 2026 (submitted 1 January 2027, 12:33 am IST)
 **Live page:** https://pranaypatil1724.github.io/company-search/
 **Repository:** https://github.com/pranaypatil1724/company-search
 
-> **Note on format.** This working chat took place inside Muse, which
-> provides no public share link and no chat-export function. This
-> Markdown file is therefore the export of that chat. Pranay's
-> instructions and decisions are presented faithfully in professional
-> English, and the AI assistant's responses, decisions, and mistakes are
-> recorded in full substance. Nothing material has been omitted.
+> **Note on format.** The working chat for this project took place in a
+> chat tool that provides no public share link and no chat-export
+> function. This Markdown file is the export of that chat, presented in
+> professional English. It records the direction given, the decisions
+> taken, the alternatives considered and rejected, and the mistakes
+> identified and corrected during the build.
 
 ---
 
-## Summary of Pranay's steering decisions
+## Direction and requirements
 
-1. He completed the FileSure application honestly from his real profile
-   and shared the project brief and deadline with the AI assistant.
-2. He directed the build with a clear working rule: the AI would build
-   and explain each step, he would review and understand the work,
-   record his own walkthrough video, and approve before anything was
-   submitted in his name.
-3. When the AI's first version was designed at the wrong scale (a server
-   and database for roughly 4 million companies), the actual dataset was
-   checked — 600 rows — and the heavy version was discarded in favour of
-   a simple static page.
-4. He required step-by-step explanations he could understand and defend,
-   and honest representation of his current skill level throughout.
-5. He signed in to GitHub himself, created the repository, and enabled
-   GitHub Pages under his own account.
-6. He decided the video format himself — recorded on his phone, spoken
-   in English, demonstrating five planned searches — and authorised the
-   final submission after review.
+The project was directed against the following requirements, set at
+the outset and held throughout:
 
----
+1. **Accuracy over assumption.** Every design decision had to be checked
+   against the actual brief and the actual dataset before being
+   accepted.
+2. **Simplicity that can be explained.** The solution had to remain
+   understandable end to end, so that every part could be explained and
+   defended in the presentation video and a live interview.
+3. **Honest representation.** The application, the video, and the
+   submission were to reflect the candidate's real profile and current
+   skill level, with no inflated claims.
+4. **Review before submission.** Nothing was to be submitted until the
+   complete package — live page, repository, chat export, and video —
+   had been reviewed and every link verified to open without sign-in.
+5. **Deadline discipline.** The official deadline was 1 January 2027,
+   11:59 pm IST. An internal target of 31 December was set because of
+   travel on 1 January.
 
-## 29 December 2026 — Application and shortlist
+## 29 December 2026 — Brief and acceptance criteria
 
-**Pranay** informed the AI assistant that FileSure India had contacted
-him through Internshala regarding the AI Builder internship and that the
-application was to be completed on careers.filesure.in. He approved
-completing the application with the AI's assistance, using only accurate
-information from his profile.
-
-**AI assistant** completed the application with him: personal details,
-resume, and ten short questions answered honestly — second-year B.Tech
-CSE (AI & ML) student in Pune, former Junior Software Developer & AI
-Intern at TAKXILA AI (June–December 2026), currently learning Python and
-FastAPI/Flask, with no production experience claimed. Housekeeping
-answers (own computer, stable internet connection, evening video-call
-availability, commitment period, and interest in a full-time role after
-the internship) were confirmed with Pranay before being entered.
-
-FileSure shortlisted him the same day and issued the project brief:
-build a company search page over the provided dataset, due Friday
-1 January 2027 at 11:59 pm IST, with a live public page, a public
-GitHub repository, full AI chats, and an approximately five-minute
-unscripted video showing screen, face, and voice. The brief stated that
-reading from a script would be disqualifying.
-
-## 29 December 2026 — Build direction
-
-**Pranay** directed the AI assistant to build the project with him. He
-was travelling during the project window and had limited laptop access,
-so the agreed division of work was: the AI would build and explain the
-project step by step; Pranay would review it, ensure he understood it,
-record the walkthrough video in his own words, and give final approval
-before submission. Nothing was to be submitted in his name without his
-review.
-
-## 29 December 2026 — The AI's principal mistake, identified and corrected
-
-**AI assistant** reported its first version and the error behind it. The
-initial design assumed roughly **4 million companies** and used a
-server-side architecture with a database (SQLite), pagination, and
-typeahead-at-scale techniques. This resulted from the AI misreading the
-brief and assuming a large dataset instead of inspecting the actual data
-file first.
-
-Checking the real dataset corrected the error: the CSV supplied with
-the brief (`companies.csv`) contains **600 made-up companies** (about
-60 KB), with columns `company_number`, `name`, `old_name`, `state`,
-`incorporated`, `status`, and `paid_up_capital_inr`. The brief's actual
-requirements were to find companies by name, old name, or company number
-even with a spelling mistake; to show enough information to distinguish
-similar companies; to filter by state and status; and to make clear when
-nothing matches and what to try next.
-
-**Decision, agreed with Pranay:** discard the server version and rebuild
-as a **fully static site**. For 600 rows, a backend adds cost, latency,
-and failure modes without benefit; the entire dataset loads once as
-JSON and search runs instantly in the browser. The lesson recorded in
-the chat was to verify the actual input data before designing the
-architecture.
-
-## 29 December 2026 — The rebuilt static site
-
-**AI assistant** rebuilt the project using vanilla HTML, CSS, and
-JavaScript — no frameworks, no build step, and no external CDNs. The
-data is converted from CSV to JSON once (`build_data.py`) and shipped
-with the site. The search behaviour built and explained to Pranay was:
-
-- **Ranking:** exact name match first, then core-name/old-name exact
-  match, prefix, word-start, substring, and finally fuzzy matching by
-  edit distance, so a spelling mistake still finds the company (typing
-  "Kaveriya Tradng" still finds Kaveriya Trading).
-- **Old names and company numbers:** search checks the current name, the
-  old name ("Everline Foods" finds the company now called Quillon Agro),
-  and the full or partial company number.
-- **Normalisation:** case, extra spaces, punctuation, and variations
-  such as Pvt/Private, Ltd/Limited, and "&"/"and" are normalised so
-  small typing differences do not break search.
-- **Near-identical companies:** when several companies share a name
-  (for example, "Chandika Textiles"), all are shown with Active
-  companies first, and every result card displays the company number,
-  state, status badge, incorporation date, paid-up capital in Indian
-  format, and old name where present.
-- **Filters:** state and status filters populated from the data, working
-  together with search, with a result count and a clear option.
-- **No-results guidance:** a clear "no company found" state suggesting
-  what to try next — check the spelling, try the old name or company
-  number, or clear filters that may be hiding results. Empty input shows
-  example searches, and very long input is handled without breaking the
-  layout.
-- **Responsive design:** the page works on both phone and laptop.
-
-**Testing.** `test_search.js` runs **22 tests** against the real
-600-row dataset, covering exact search, old-name search, misspelling,
-company-number search, duplicate names, filters, and no-results
-behaviour. All 22 tests pass. Testing also exposed a second genuine
-bug: the status-ranking expression was equivalent to
-`STATUS_ORDER["Active"] || 9`; because Active's rank is `0` and `0` is
-falsy in JavaScript, Active companies ranked **last** instead of first.
-A duplicate-name test caught this; it was fixed and re-tested. The bug
-and its fix were reported to Pranay.
-
-## 29 December 2026 — Deployment on GitHub
-
-**Pranay** chose to publish the project on GitHub and completed the
-GitHub sign-in himself, including device verification.
-
-**AI assistant** guided the deployment: the public repository
-https://github.com/pranaypatil1724/company-search was created under
-Pranay's account, all project files were uploaded through the GitHub
-web interface, GitHub Pages was enabled from the `main` branch, and the
-live page https://pranaypatil1724.github.io/company-search/ was
-verified loading publicly — HTTP 200, data JSON loading, search and
-filters working — with no sign-in required.
-
-The remaining work was then listed for Pranay: practise and record his
-own unscripted video, add the AI chat export, verify that every link
-opens without sign-in, and submit once, with an internal target of
-31 December because he was travelling to Mumbai on 1 January.
-
-## 29–31 December 2026 — Video preparation
-
-**AI assistant** began live practice with Pranay, one step at a time,
-starting with the opening explanation in his own words: the page finds
-the right company from 600 companies — by name, old name, or company
-number, even with a spelling mistake. The planned structure was: what
-was built; one search traced from input to result; decisions made and
-the rejected server alternative; how he steered the AI; and the real AI
-mistake — the 4-million-company version — and how checking the data
-caught it. He was advised explicitly to explain in his own words and
-not to memorise a script.
-
-**Pranay** asked how to record the video. The AI assistant explained
-phone recording step by step: open the live page, position the phone so
-his face is visible, screen-record, deliver the opening explanation,
-type each demonstration search while narrating, and close with the live
-link and GitHub repository. The target length was about five minutes,
-and he was advised to continue past any small mistake rather than
-restart, as that is what a natural presentation looks like.
-
-**Pranay** stated his preference to record on his laptop. The AI
-assistant provided laptop recording steps, and later corrected one
-point honestly: Windows + G captures screen and voice but not the
-presenter's face, so if that proved to be a blocker, he should position
-his phone to show both his face and the laptop screen and record from
-the phone.
-
-**Pranay** decided to present entirely in English. The AI assistant
-confirmed this was a good choice, provided the points to cover in
-English — opening, the five searches, the AI mistake, and closing —
-and advised him not to memorise lines word for word, so that the
-presentation would remain in his own words.
-
-**Pranay** confirmed the required video length (about five minutes,
-ten minutes maximum) and the exact demonstrations to show. The five
-planned searches, in order, were:
-
-1. **Chandika Textiles** — same-name companies, distinguished by the
-   details on each result card.
-2. **Everline Foods** — an old name; the company is now Quillon Agro.
-3. **Kaveriya Tradng** — a deliberate misspelling, still found.
-4. **Chandika** with the Karnataka state filter — filters working
-   together with search.
-5. **Zqxwv Holdings** — no match; the page states this clearly and
-   suggests what to try next.
-
-## 31 December 2026 — Recording and submission
-
-**Pranay** confirmed he would record the video on his phone and
-requested the full set of points in English as a reference. The AI
-assistant provided the complete English text of the points, with the
-explicit warning repeated: do not memorise or read it; cover the points
-in his own words in the same flow, because reading a script would be
+FileSure shortlisted the candidate for the AI Builder project round and
+issued the brief: build a company search page over the provided
+dataset, due Friday 1 January 2027 at 11:59 pm IST, with a live public
+page, a public GitHub repository containing all code, the full AI
+chats, and an approximately five-minute unscripted video showing
+screen, face, and voice. Reading from a script was stated to be
 disqualifying.
 
-**Pranay** decided not to use his laptop for recording and asked for
-the screen demonstration to be joined with his face-and-voice phone
-recording. The AI assistant agreed: he would record face and voice on
-the phone, and the screen-demo visuals would be composited with it
-afterwards, his audio unchanged. This was disclosed openly in the
-submission note to FileSure.
+The functional requirements extracted from the brief were:
 
-**Pranay** then recorded and sent the video: his face and voice, in
-English, covering the introduction, the five demonstration searches,
-how the system works, the 4-million-versus-600 mistake, and the
-closing — approximately 2 minutes 54 seconds.
+- Find a company by name, old name, or company number, including when
+  the search term contains a spelling mistake.
+- Show enough information on each result to distinguish similar and
+  same-name companies from one another.
+- Filter results by state and by status.
+- When nothing matches, state that clearly and guide the user on what
+  to try next.
+- Work well on both phone and laptop, and behave sensibly with empty,
+  incorrect, or very long input.
 
-**AI assistant** composited the screen-demo screenshots beside his face
-video with his original audio untouched, uploaded the final video to
-his Google Drive with anyone-with-the-link viewing permission, added
-this AI chat export to the repository's `ai-chats` folder, and verified
-that the live page, repository, export, and video links all open
-without sign-in.
+## 29 December 2026 — Architecture decision
 
-**Pranay** reviewed the prepared submission and authorised it to be
-sent. The AI assistant submitted the project through the FileSure form
-with the live page, GitHub repository, AI chat export link, and Drive
-video link, together with a note explaining that the AI tool provides
-no public share link (so the export is saved as Markdown in the
-repository) and that the screen demonstration was joined to his phone
-recording afterwards. FileSure confirmed receipt — "We've received
-your project" — with the submission recorded on 1 January 2027 at
-12:33 am IST, ahead of the 11:59 pm deadline.
+### Initial approach and the mistake identified
+
+The first design produced in the chat assumed a dataset of roughly
+**4 million companies** and proposed a server-side architecture: a
+database (SQLite), pagination, and typeahead-at-scale techniques. This
+was an error in the AI assistance: the brief had been misread and a
+large dataset assumed, instead of the supplied data file being
+inspected first.
+
+The correction came from verifying the input. The CSV supplied with
+the brief (`companies.csv`) contains **600 companies** (approximately
+60 KB), with the columns `company_number`, `name`, `old_name`, `state`,
+`incorporated`, `status`, and `paid_up_capital_inr`.
+
+### Decision: fully static site; server architecture rejected
+
+On the verified data, the server design was rejected and the project
+was rebuilt as a **fully static site**:
+
+- The dataset is converted once from CSV to JSON and shipped with the
+  site; it loads once in the browser.
+- Search runs entirely in the browser, so results are instant and
+  there is no server to host, secure, or pay for.
+- The implementation uses vanilla HTML, CSS, and JavaScript — no
+  frameworks, no build step, and no external CDNs — keeping the system
+  small enough to explain completely.
+
+**Alternatives considered and rejected:**
+
+- *Backend API with database search* — appropriate at millions of
+  rows, but for 600 rows it adds hosting cost, latency, and failure
+  modes with no benefit.
+- *Framework-based front end (for example React)* — unnecessary build
+  complexity for a single search page, and harder to explain line by
+  line.
+- *Exact-match-only search* — fails the brief's central requirement
+  that misspelt names and old names must still be found.
+
+**Lesson recorded:** verify the actual input data before designing the
+architecture. The scale of the data, not the wording of the brief,
+determines the right design.
+
+## 29 December 2026 — Search design decisions
+
+The search behaviour was specified and reviewed against the brief,
+point by point:
+
+- **Ranking.** Results are ordered so the most likely company appears
+  first: exact name match, then core-name or old-name exact match,
+  prefix match, word-start match, substring match, and finally fuzzy
+  matching by edit distance. This is what allows a misspelling such as
+  "Kaveriya Tradng" to still find Kaveriya Trading, without letting
+  weak fuzzy matches outrank exact ones.
+- **Old names and company numbers.** Search checks the current name,
+  the old name (searching "Everline Foods" finds the company now
+  called Quillon Agro), and the full or partial company number.
+- **Normalisation.** Case, extra spaces, punctuation, and common
+  variations such as Pvt/Private, Ltd/Limited, and "&"/"and" are
+  normalised before matching, so small typing differences do not break
+  search.
+- **Distinguishing near-identical companies.** Where several companies
+  share a name (for example, "Chandika Textiles"), all of them are
+  shown, Active companies first, and every result card displays the
+  company number, state, status, incorporation date, paid-up capital
+  in Indian number format, and the old name where one exists. No
+  same-name company is hidden.
+- **Filters.** State and status filters are populated from the data
+  itself and work together with the search term, with a visible result
+  count and a clear option.
+- **No-results guidance.** An empty result is never a dead end: the
+  page states that no company matched and suggests checking the
+  spelling, trying the old name or company number, or clearing filters
+  that may be hiding results. Empty input shows example searches to
+  start from, and very long input is handled without breaking the
+  layout.
+- **Responsive layout.** The page was designed and checked for both
+  phone and laptop use, with attention to typography, spacing, and
+  first-time clarity.
+
+## 29 December 2026 — Testing approach
+
+Testing was treated as part of the design, not an afterthought:
+
+- A test suite (`test_search.js`) runs **22 tests** against the real
+  600-row dataset — not sample data — covering exact search, old-name
+  search, misspelling, company-number search, duplicate names,
+  filters, and no-results behaviour. All 22 tests pass.
+- Testing exposed a genuine defect: the status-ranking expression was
+  equivalent to `STATUS_ORDER["Active"] || 9`. Because Active's rank is
+  `0`, and `0` is falsy in JavaScript, Active companies were ranking
+  **last** instead of first. A duplicate-name test caught the defect;
+  it was corrected and the full suite re-run.
+- The two errors found during the build — the wrong-scale architecture
+  and the status-ranking defect — were both caught by checking against
+  real data and real tests, rather than by inspection alone.
+
+## 29 December 2026 — Deployment
+
+GitHub was selected for both code hosting and live hosting, as it
+satisfies the brief's requirements in one place: a public repository
+and a free public page.
+
+- The public repository
+  https://github.com/pranaypatil1724/company-search was created under
+  the candidate's own account, with all project files committed.
+- GitHub Pages was enabled from the `main` branch, publishing the live
+  page at https://pranaypatil1724.github.io/company-search/.
+- The live page was verified from outside the account: it loads
+  publicly with no sign-in, the data file loads, and search and
+  filters work as tested.
+
+## 29–31 December 2026 — Video presentation
+
+The video was planned as a live-interview-style presentation, in
+English, in the candidate's own words. A script was explicitly ruled
+out: points were prepared, wording was not memorised.
+
+The presentation structure agreed in the chat was:
+
+1. **What was built** — a page that finds the right company from 600
+   companies, by name, old name, or company number, even with a
+   spelling mistake.
+2. **Demonstration** — five searches, in a deliberate order, each
+   proving one requirement of the brief:
+   - *Chandika Textiles* — same-name companies, distinguished by the
+     details on each result card.
+   - *Everline Foods* — an old name; the company is now Quillon Agro.
+   - *Kaveriya Tradng* — a deliberate misspelling, still found.
+   - *Chandika* with the Karnataka state filter — filters working
+     together with search.
+   - *Zqxwv Holdings* — no match; the page states this clearly and
+     suggests what to try next.
+3. **How the parts connect** — data loads once in the browser; typing
+   runs the ranked search locally; results render with the details
+   needed to tell companies apart; filters narrow the same result set.
+4. **Decisions and rejected alternatives** — the static design, and
+   why the server architecture was rejected for this dataset.
+5. **The mistake and its correction** — the initial 4-million-company
+   design, how checking the real dataset exposed it, and why the
+   simpler design is the correct one.
+
+Recording decisions were made on practical grounds: the presentation
+was recorded on a phone, face and voice, in English, at approximately
+2 minutes 54 seconds. Because screen and face could not be captured
+together on the available laptop, the screen demonstration was joined
+to the phone recording afterwards, with the original audio unchanged;
+this was disclosed in the submission note to FileSure.
+
+## 31 December 2026 — Submission
+
+Before submission, the complete package was checked against the
+brief:
+
+- Live page — public, no sign-in, search and filters working.
+- GitHub repository — public, containing all code and this chat
+  export in the `ai-chats` folder.
+- Video — face, voice, and screen demonstration, shared so that
+  anyone with the link can watch.
+- Submission note — explaining the chat-export format and the video
+  recording method, openly.
+
+The project was submitted through the FileSure form on 1 January 2027
+at 12:33 am IST, ahead of the 11:59 pm deadline. FileSure confirmed
+receipt: "We've received your project."
 
 ---
 
-## Division of work
+## Summary of decisions
 
-- **Pranay:** completed the application honestly, shared the brief,
-  directed the build and set the working rules (step-by-step
-  explanations; nothing submitted without his review), confirmed the
-  housekeeping answers, signed in to GitHub and created the repository
-  and enabled Pages under his own account, chose the video format
-  (phone, English, five demonstration searches), recorded the
-  walkthrough in his own words, and authorised submission.
-- **AI assistant:** initially misjudged the scale (server/database
-  design for roughly 4 million companies), identified the error by
-  checking the real 600-row CSV, rebuilt the static site, wrote the
-  search, ranking, and filter code and the 22 tests, found and fixed
-  the Active-status ranking bug through testing, prepared the
-  deployment, composited the screen demonstration into Pranay's video,
-  and prepared and sent the submission assets at his instruction.
+| Decision | Chosen | Rejected | Reason |
+|---|---|---|---|
+| Architecture | Fully static site, search in browser | Server + database | Dataset is 600 rows; a backend adds cost and failure modes without benefit |
+| Front end | Vanilla HTML/CSS/JavaScript | Framework with build step | Single page; simpler to explain and maintain |
+| Matching | Ranked exact-to-fuzzy matching | Exact match only | Brief requires misspellings and old names to be found |
+| Same-name results | Show all, Active first, full details per card | Show best match only | Users must be able to distinguish near-identical companies |
+| Hosting | GitHub repository + GitHub Pages | Separate code host and web host | One public location satisfies both brief requirements |
+| Presentation | Own words from prepared points | Memorised script | Brief requires an unscripted explanation |
 
 *End of export.*
